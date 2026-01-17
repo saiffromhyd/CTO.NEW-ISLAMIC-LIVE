@@ -1,36 +1,133 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Islamic Article Platform PWA
 
-## Getting Started
+A modern, RTL-first Progressive Web Application for Islamic articles in Urdu and Arabic.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### RTL Architecture
+- ✅ Full RTL layout support with `dir="rtl"` on HTML root
+- ✅ CSS Logical Properties throughout (padding-inline, margin-block, etc.)
+- ✅ RTL-aware search and input fields
+- ✅ Proper text alignment and layout mirroring
+
+### Typography & Theme
+- ✅ **Primary Font**: Noto Nastaliq Urdu (headings)
+- ✅ **Body Font**: Noto Naskh Arabic (body text)
+- ✅ **Theme Colors**:
+  - Primary: Soft Green (#2E8B57)
+  - Background: Off-white (#F8F8F8)
+  - Accent: Gold (#D4AF37)
+
+### Layout Components
+- ✅ **Header**: Sticky header with logo and debounced RTL search
+- ✅ **Bottom Navigation**: Fixed mobile navigation with 5 items
+- ✅ Responsive design (mobile-first, 320px+)
+
+### State Management
+- ✅ **Zustand Store** for global state
+- ✅ Role-based authentication (Reader, Scholar, Admin)
+- ✅ Role-based permissions system
+
+### Mock Data
+- ✅ 5 sample articles in Urdu and Arabic
+- ✅ Different article statuses (published, draft, review)
+- ✅ Complete article metadata
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Styling**: Tailwind CSS 4
+- **Fonts**: Google Fonts (next/font)
+- **State Management**: Zustand
+- **Language**: TypeScript
+
+## 📁 Project Structure
+
+```
+/app
+  /components
+    - Header.tsx          # Header with search
+    - BottomNav.tsx       # Bottom navigation
+  /debug
+    /role-selector        # Debug page for role switching
+  /articles              # Articles list page
+  /bookmarks             # Bookmarked articles
+  /dashboard             # User dashboard
+  /profile               # User profile
+  - page.tsx             # Home page with article grid
+  - layout.tsx           # Root layout with RTL config
+  - globals.css          # Global styles & theme
+
+/lib
+  - store.ts             # Zustand store & role utilities
+  - mockData.ts          # Mock articles data
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🎨 Role-Based Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Reader (قاری)
+- Read articles
+- Bookmark articles
+- Download PDFs
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Scholar (عالم)
+- All Reader features
+- Create new articles
+- Edit articles
+- Submit for review
 
-## Learn More
+### Admin (ایڈمن)
+- All Scholar features
+- Publish articles
+- Delete articles
+- Manage users
 
-To learn more about Next.js, take a look at the following resources:
+## 🧪 Testing Roles
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Visit `/debug/role-selector` to switch between different user roles and test the UI changes.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 Getting Started
 
-## Deploy on Vercel
+```bash
+# Install dependencies
+npm install
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# Run development server
+npm run dev
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Build for production
+npm run build
+
+# Start production server
+npm start
+```
+
+## 📱 Responsive Breakpoints
+
+- Mobile: 320px - 767px (bottom nav visible)
+- Tablet: 768px - 1023px
+- Desktop: 1024px+ (bottom nav hidden)
+
+## 🌐 RTL Support
+
+The application uses CSS Logical Properties for proper RTL support:
+
+- `padding-inline-start` instead of `padding-left`
+- `padding-inline-end` instead of `padding-right`
+- `margin-block-start` instead of `margin-top`
+- `margin-block-end` instead of `margin-bottom`
+
+## 🎯 Future Enhancements
+
+- [ ] Real authentication system
+- [ ] Backend API integration
+- [ ] PWA features (offline support, push notifications)
+- [ ] Rich text editor for articles
+- [ ] Comment system
+- [ ] Social sharing
+- [ ] Advanced search with filters
+- [ ] Multi-language support
+
+## 📝 License
+
+MIT
